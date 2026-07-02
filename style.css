@@ -1,0 +1,172 @@
+/* Reset básico */
+#custom-chat-window *, 
+#custom-chat-window *::before, 
+#custom-chat-window *::after {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Botão Flutuante (Agora com fundo escuro e ícone de chat) */
+#custom-chat-button {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ffffff, #dddddd);
+  color: rgb(0, 0, 0);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  z-index: 99999;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#custom-chat-button:hover {
+  transform: scale(1.1);
+}
+
+/* Janela do Chat (Tema Escuro com Transparência e Blur) */
+#custom-chat-window {
+  position: fixed;
+  bottom: 100px;
+  right: 25px;
+  width: 360px;
+  height: 500px;
+  background: rgba(24, 24, 24, 0.85); /* Fundo escuro translúcido */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+  z-index: 99999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+}
+
+#custom-chat-window.chat-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Balões de Mensagem no Modo Escuro */
+/* Balões de Mensagem no Modo Escuro com mais espaçamento interno */
+/* Balões de Mensagem Ajustados (Garante tamanho e impede esmagamento) */
+.msg-user {
+  background: #b11116; 
+  color: white;
+  padding: 12px 18px;
+  border-radius: 16px 16px 4px 16px;
+  align-self: flex-end;
+  
+  /* Solução para o erro da imagem: */
+  width: max-content;            /* Ajusta o balão ao tamanho do texto */
+  max-width: 75%;                /* Impede que o balão ocupe a tela inteira */
+  min-width: 50px;               /* Evita que fique pequeno demais */
+  word-break: break-word;        /* Quebra o texto corretamente se for muito longo */
+  
+  box-shadow: 0 2px 8px rgba(177, 17, 22, 0.2);
+  animation: slideInUp 0.3s ease forwards;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.msg-ai {
+  background: rgba(255, 255, 255, 0.08); 
+  color: #e0e0e0;
+  padding: 12px 18px;
+  border-radius: 16px 16px 16px 4px;
+  align-self: flex-start;
+  
+  /* Solução para o erro da imagem: */
+  width: max-content;
+  max-width: 80%;
+  min-width: 50px;
+  word-break: break-word;
+  
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  animation: slideInUp 0.3s ease forwards;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Ajuste no Campo de Digitação */
+#chat-input {
+  flex: 1;
+  padding: 12px 18px; /* Mais respiro para o texto digitado não sumir nas bordas */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 24px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  font-size: 14px;
+  transition: border 0.2s;
+}
+/* Área de Input Integrada (Sem box dividindo) */
+#chat-input-container {
+  display: flex;
+  padding: 14px;
+  background: transparent; /* Remove a divisão visual */
+  gap: 8px;
+  align-items: center;
+}
+
+
+
+#chat-input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Botão de Enviar (Avião de Papel) */
+#chat-send {
+  background: transparent;
+  color: #e0e0e0;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+#chat-send:hover {
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Animações */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.typing-dots span {
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  background-color: #aaa;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bounce 1.4s infinite both;
+}
+.typing-dots span:nth-child(2) { animation-delay: .2s; }
+.typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}

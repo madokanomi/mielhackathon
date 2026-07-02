@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Chatbot Hackathon Etec",
+  "version": "1.0",
+  "description": "Injeta o botão do chatbot no site da Etec",
+  "permissions": [],
+  "host_permissions": [
+    "https://api.groq.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://eteccnet.com.br/*"],
+      "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
